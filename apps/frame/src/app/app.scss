@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+*:not(.section-el):not(.header) > .block-el {
+  max-width: 100%;
+}
+
+.section-el {
+  // @apply min-h-[540px];
+  // display: grid;
+  // grid-template-columns: [left-start] minmax(0, 1fr) [left-end] repeat(12, [column-start] minmax(0, var(--column-width)) [column-end]) [right-start] minmax(0, 1fr) [right-end];
+  // column-gap: var(--gutter-width);
+  // position: relative;
+
+  --base-padding: 80px;
+  --mobile-coefficient: 1;
+  --padding: calc(var(--base-padding) * var(--mobile-coefficient));
+  align-content: start;
+  background-position: center;
+  background-size: cover;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(12, minmax(0, 64px)) minmax(0, 1fr);
+  -moz-column-gap: 40px;
+  column-gap: 40px;
+  padding: var(--padding) 0;
+  position: relative;
+}
+
+.grid-tracks {
+  grid-row: 1/span 999 !important;
+  margin: 0 !important;
+  pointer-events: none;
+  // transition: opacity 200ms;
+  z-index: 1;
+
+  &.active {
+    .block-el {
+      background-color: rgba(20, 24, 31, 0.024);
+      box-shadow: rgba(255, 255, 255, 0.15) 0px 0px 0px 1px inset;
+    }
+  }
+}
+
+.row {
+  align-items: start;
+  display: grid !important;
+  grid-template-columns: subgrid;
+  position: relative;
+  row-gap: 24px;
+  height: 200px !important;
+  
+  & > * {
+    grid-row-start: 1 !important;
+  }
+  & > .grid-tracks {
+    grid-row: 1 / span 1 !important;
+  }
+}
+
+.block-el {
+  min-width: 0px;
+  overflow-wrap: anywhere;
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      grid-row: $i;
+    }
+  }
+
+  &.s-left {
+    grid-column-start: 1;
+
+    & > .block-el.s-left {
+      grid-column-start: 1;
+    }
+    & > .block-el.e-left {
+      grid-column-end: 2;
+    }
+
+    @for $i from 1 through 12 {
+      & > .block-el.s-#{$i} {
+        grid-column-start: calc($i + 1);
+      }
+      & > .block-el.e-#{$i} {
+        grid-column-end: calc($i + 2);
+      }
+    }
+
+    & > .block-el.s-right {
+      grid-column-start: 14;
+    }
+    & > .block-el.e-right {
+      grid-column-end: 15;
+    }
+  }
+
+  @for $i from 1 through 12 {
+    &.s-#{$i} {
+      grid-column-start: calc($i + 1);
+
+      // & > .block-el.s-#{$i} {
+      //   grid-column-start: $i;
+      // }
+    }
+    &.e-#{$i} {
+      grid-column-end: calc($i + 2);
+
+      // & > .block-el.e-#{$i} {
+      //   grid-column-end: calc($i + 1);
+      // }
+    }
+
+    @for $j from 1 through 12 {
+      &.s-#{$i} > .block-el.s-#{$j} {
+        grid-column-start: calc($j - $i + 1);
+      }
+      &.s-#{$i} > .block-el.e-#{$j} {
+        grid-column-end: calc($j - $i + 2);
+      }
+    }
+  }
+
+  &.s-right {
+    grid-column-end: 14;
+
+    & > .block-el.s-right {
+      grid-column-start: 1;
+    }
+    & > .block-el.e-right {
+      grid-column-end: 2;
+    }
+  }
+  &.e-right {
+    grid-column-end: 15;
+  }
+}
+
+
+// sass app.scss app.css
+
+
